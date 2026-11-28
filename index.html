@@ -1,0 +1,1459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pallavi Joshi - Portfolio</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            width: 100%;
+            min-height: 110px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000;
+            padding: 25px 7%;
+            position: relative;
+            z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #ff4081;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4081;
+        }
+
+        .nav-btn {
+            padding: 13px 25px;
+            border: 2px solid white;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #ff4081;
+            border-color: #ff4081;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            width: 100%;
+            min-height: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 70px 6%;
+            gap: 10px;
+            background: #000;
+        }
+
+        /* HERO TEXT */
+        .hero-text {
+            flex: 1;
+            max-width: 650px;
+        }
+
+        .hero-text h4 {
+            color: #ff4081;
+            font-size: 17px;
+            letter-spacing: 3px;
+            margin-bottom: 22px;
+        }
+
+        .hero-text h1 {
+            color: white;
+            font-size: clamp(40px, 4.5vw, 62px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 span {
+            color: #ff4081;
+        }
+
+        .hero-text h2 {
+            color: white;
+            font-size: clamp(27px, 3vw, 36px);
+            margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            color: #ccc;
+            font-size: 19px;
+            line-height: 1.9;
+            max-width: 540px;
+            margin-bottom: 35px;
+        }
+
+        /* HERO BUTTONS */
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-one {
+            background: #ff4081;
+            color: white;
+            border: 2px solid #ff4081;
+        }
+
+        .btn-one:hover {
+            background: transparent;
+            color: #ff4081;
+        }
+
+        .btn-two {
+            background: white;
+            color: black;
+            border: 2px solid white;
+        }
+
+        .btn-two:hover {
+            background: transparent;
+            color: white;
+        }
+
+        /* ROUND PROFILE IMAGE */
+        .hero-image {
+            flex: 0 0 auto;
+            width: clamp(280px, 33vw, 420px);
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            border: 8px solid white;
+            overflow: hidden;
+            box-shadow: 0 0 35px rgba(255, 64, 129, 0.25);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .navbar {
+                min-height: 90px;
+                padding: 22px 5%;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+                padding: 30px 20px;
+                background: #111;
+                border-top: 1px solid #333;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 60px 5%;
+                gap: 10px;
+            }
+
+            .hero-text h1 {
+                font-size: 42px;
+            }
+
+            .hero-text h2 {
+                font-size: 27px;
+            }
+
+            .hero-text p {
+                font-size: 17px;
+            }
+
+            .hero-image {
+                width: 300px;
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+            .hero {
+                flex-direction: column-reverse;
+                justify-content: center;
+                padding: 45px 22px 60px;
+                gap: 25px;
+                text-align: center;
+            }
+
+            .hero-text {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .hero-text h4 {
+                font-size: 14px;
+                letter-spacing: 2px;
+                margin-bottom: 18px;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-text h2 {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .hero-text p {
+                font-size: 16px;
+                line-height: 1.8;
+                margin: 0 auto 28px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .btn {
+                padding: 13px 20px;
+                font-size: 14px;
+            }
+
+            .hero-image {
+                width: min(270px, 75vw);
+                border-width: 6px;
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 380px) {
+            .logo {
+                font-size: 22px;
+            }
+
+            .hero-text h1 {
+                font-size: 31px;
+            }
+
+            .hero-text h2 {
+                font-size: 21px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 220px;
+            }
+        }
+
+
+/* ABOUT SECTION */
+.about-section {
+    width: 100%;
+    min-height: 700px;
+    background: #000;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    padding: 80px 7%;
+}
+
+/* LEFT IMAGE */
+.about-image {
+    flex: 0 0 42%;
+    height: 540px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid #222;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: 0.4s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.04);
+}
+
+/* RIGHT CONTENT */
+.about-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.about-label {
+    display: inline-block;
+    color: #ff4081;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.about-content h2 {
+    font-size: clamp(36px, 4vw, 52px);
+    margin-bottom: 22px;
+}
+
+.about-content h2 span {
+    color: #ff4081;
+}
+
+.about-description {
+    color: #ccc;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+/* INFORMATION GRID */
+.about-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 20px;
+    margin-bottom: 35px;
+}
+
+.about-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 12px;
+    background: #0c0c0c;
+    border: 1px solid #252525;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    border-color: #ff4081;
+    transform: translateY(-4px);
+}
+
+.about-icon {
+    min-width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #211019;
+    border: 1px solid #ff4081;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.about-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.about-card p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* CONTACT BUTTON */
+.about-button {
+    display: inline-block;
+    padding: 14px 28px;
+    color: #fff;
+    border: 2px solid #ff4081;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.about-button:hover {
+    background: #ff4081;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .about-section {
+        gap: 25px;
+        padding: 60px 5%;
+    }
+
+    .about-image {
+        flex-basis: 40%;
+        height: 470px;
+    }
+
+    .about-description {
+        font-size: 15px;
+    }
+
+    .about-info {
+        gap: 15px 10px;
+    }
+
+    .about-card {
+        gap: 10px;
+        padding: 12px 8px;
+    }
+
+    .about-icon {
+        min-width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .about-card h3 {
+        font-size: 14px;
+    }
+
+    .about-card p {
+        font-size: 12px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .about-section {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 30px;
+        padding: 50px 22px;
+    }
+
+    .about-image {
+        flex: auto;
+        width: 100%;
+        height: 380px;
+    }
+
+    .about-content {
+        width: 100%;
+    }
+
+    .about-content h2 {
+        font-size: 36px;
+    }
+
+    .about-description {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-card {
+        padding: 15px;
+    }
+
+    .about-card h3 {
+        font-size: 16px;
+    }
+
+    .about-card p {
+        font-size: 14px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .about-image {
+        height: 300px;
+    }
+
+    .about-content h2 {
+        font-size: 31px;
+    }
+}
+
+
+/* SERVICES SECTION */
+.services {
+    width: 100%;
+    min-height: 650px;
+    background: #050505;
+    color: white;
+    padding: 85px 7%;
+}
+
+/* HEADING */
+.services-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.services-heading > span {
+    color: #ff4081;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.services-heading h2 {
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.services-heading h2 span {
+    color: #ff4081;
+}
+
+.services-heading p {
+    color: #bbb;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* SERVICES GRID */
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* SERVICE CARD */
+.service-card {
+    background: #101010;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 30px 22px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff4081;
+    box-shadow: 0 10px 30px rgba(255, 64, 129, 0.12);
+}
+
+/* ICON */
+.service-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: #26111b;
+    border: 1px solid #ff4081;
+    color: #ff4081;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+/* CARD TEXT */
+.service-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* READ MORE BUTTON */
+.service-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    color: #ff4081;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.service-btn span {
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.service-btn:hover {
+    color: white;
+}
+
+.service-btn:hover span {
+    transform: translateX(5px);
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .services {
+        padding: 70px 5%;
+    }
+
+    .services-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .service-card {
+        min-height: 280px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .services {
+        padding: 55px 22px;
+    }
+
+    .services-heading {
+        margin-bottom: 35px;
+    }
+
+    .services-heading h2 {
+        font-size: 35px;
+    }
+
+    .services-heading p {
+        font-size: 14px;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .service-card {
+        min-height: auto;
+        padding: 25px 22px;
+    }
+
+    .service-icon {
+        width: 55px;
+        height: 55px;
+        margin-bottom: 20px;
+    }
+}
+/* PROJECTS SECTION */
+.projects {
+    width: 100%;
+    padding: 80px 8%;
+    background: #080808;
+}
+
+/* PROJECTS HEADING */
+.projects-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.projects-heading > span {
+    color: #ff4081;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.projects-heading h2 {
+    color: #fff;
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.projects-heading h2 span {
+    color: #ff4081;
+}
+
+.projects-heading p {
+    color: #aaa;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* PROJECTS CONTAINER */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* PROJECT CARD */
+.project-card {
+    width: 100%;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: #ff4081;
+    box-shadow: 0 10px 30px rgba(255, 64, 129, 0.15);
+}
+
+/* PROJECT IMAGE */
+.project-image,
+.project-card > a {
+    display: block;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.08);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+    .projects-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .projects {
+        padding: 60px 5%;
+    }
+
+    .projects-heading h2 {
+        font-size: 32px;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-image,
+    .project-card > a {
+        height: 220px;
+    }
+}
+
+/* CONTACT SECTION */
+.contact {
+    width: 100%;
+    padding: 100px 8%;
+    background: #0b0b0b;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* HEADING */
+.contact-heading {
+    text-align: center;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.contact-heading span {
+    color: #ff4081;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.contact-heading h2 {
+    font-size: 40px;
+    margin: 15px 0;
+    color: #fff;
+}
+
+.contact-heading h2 span {
+    color: #ff4081;
+    font-size: inherit;
+}
+
+.contact-heading p {
+    color: #aaa;
+    font-size: 15px;
+}
+
+/* MAIN CONTAINER */
+.contact-container {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* CONTACT FORM */
+.contact-form {
+    width: 100%;
+    background: #151515;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #292929;
+}
+
+.contact-form h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: #fff;
+    text-align: center;
+}
+
+/* INPUT FIELDS */
+.contact-form input,
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 18px;
+    background: #0b0b0b;
+    border: 1px solid #333;
+    border-radius: 6px;
+    outline: none;
+    color: #fff;
+    font-size: 14px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    .contact {
+        padding: 70px 5%;
+    }
+
+    .contact-heading h2 {
+        font-size: 32px;
+    }
+
+    .contact-form {
+        padding: 25px 20px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .contact {
+        padding: 60px 5%;
+    }
+
+    .contact-heading h2 {
+        font-size: 28px;
+    }
+
+    .contact-heading p {
+        font-size: 13px;
+    }
+
+}
+
+
+
+/* FOOTER */
+.footer {
+    background: #111;
+    color: #fff;
+    padding: 55px 6% 20px;
+    border-top: 2px solid #ff4081;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-box h3 {
+    color: #ff4081;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.footer-box p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-box a {
+    display: block;
+    width: fit-content;
+    color: #bbb;
+    text-decoration: none;
+    margin-bottom: 13px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.footer-box a:hover {
+    color: #ff4081;
+    padding-left: 5px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.footer-box .footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ff4081;
+    border-radius: 50%;
+    color: #ff4081;
+    font-weight: bold;
+    margin: 0;
+}
+
+.footer-box .footer-social a:hover {
+    background: #ff4081;
+    color: white;
+    padding-left: 0;
+    transform: translateY(-4px);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-bottom span {
+    color: #ff4081;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 550px) {
+    .footer {
+        padding: 40px 6% 15px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-box h3 {
+        font-size: 20px;
+    }
+
+    .footer-bottom {
+        margin-top: 25px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            Pallavi <span>Joshi</span>
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <a href="#contact" class="nav-btn">Contact Us</a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+            <h4>WELCOME TO MY WEBSITE</h4>
+
+            <h1>Hello, I'm <span>Pallavi</span></h1>
+
+            <h2>Frontend Developer</h2>
+
+            <p>
+                I create beautiful, responsive and user-friendly
+                websites using HTML, CSS and JavaScript.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-one">Explore More</a>
+                <a href="#contact" class="btn btn-two">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.pexels.com/photos/3861951/pexels-photo-3861951.jpeg"
+                alt="Profile Image"
+            >
+        </div>
+
+    </section>
+
+
+
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+
+    <!-- LEFT SIDE IMAGE -->
+    <div class="about-image">
+        <img
+            src="https://images.pexels.com/photos/7437491/pexels-photo-7437491.jpeg"
+            alt="Pallavi Profile Image"
+        >
+    </div>
+
+    <!-- RIGHT SIDE CONTENT -->
+    <div class="about-content">
+
+        <span class="about-label">INTRODUCTION</span>
+
+        <h2>About <span>Me</span></h2>
+
+        <p class="about-description">
+            My name is Pallavi Joshi. I am passionate about web
+            development and creating modern, responsive and
+            user-friendly websites. I enjoy designing beautiful
+            website layouts using HTML, CSS and JavaScript.
+            I am always excited to learn new technologies and
+            improve my development skills.
+        </p>
+
+        <!-- INFORMATION CARDS -->
+        <div class="about-info">
+
+            <div class="about-card">
+                <div class="about-icon"><i class="fa-solid fa-graduation-cap" style="color: rgb(230, 233, 235);"></i></div>
+                <div>
+                    <h3>Education</h3>
+                    <p>Computer Science Student</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon"><i class="fa-solid fa-code" style="color: rgb(230, 233, 235);"></i></div>
+                <div>
+                    <h3>Skills</h3>
+                    <p>HTML, CSS, JavaScript</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon"><i class="fa-solid fa-folder" style="color: rgb(230, 233, 235);"></i></div>
+                <div>
+                    <h3>Projects</h3>
+                    <p>Creative Web Projects</p>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">⚙️</div>
+                <div>
+                    <h3>Tools I Use</h3>
+                    <p>VS Code, Git and GitHub</p>
+                </div>
+            </div>
+
+        </div>
+
+        <a href="#contact" class="about-button">Contact Me</a>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="services" id="services">
+
+    <div class="services-heading">
+        <span>WHAT I OFFER</span>
+        <h2>My <span>Services</span></h2>
+        <p>I create modern, responsive and user-friendly designs.</p>
+    </div>
+
+    <div class="services-container">
+
+        <!-- SERVICE 1 -->
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+            <h3>Web Design</h3>
+            <p>
+                Creating modern and responsive website layouts
+                with attractive designs and smooth navigation.
+            </p>
+            <a href="#contact" class="service-btn">
+                Read More <span>→</span>
+            </a>
+        </div>
+
+        <!-- SERVICE 2 -->
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3>Mobile App</h3>
+            <p>
+                Designing clean and user-friendly mobile
+                interfaces that work smoothly on different screens.
+            </p>
+            <a href="#contact" class="service-btn">
+                Read More <span>→</span>
+            </a>
+        </div>
+
+        <!-- SERVICE 3 -->
+        <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-pencil"></i></div>
+            <h3>UI/UX Design</h3>
+            <p>
+                Creating attractive interfaces with a focus
+                on usability and a better user experience.
+            </p>
+            <a href="#contact" class="service-btn">
+                Read More <span>→</span>
+            </a>
+        </div>
+
+        <!-- SERVICE 4 -->
+        <div class="service-card">
+            <div class="service-icon">✎</div>
+            <h3>Graphic Design</h3>
+            <p>
+                Creating creative visual designs for branding,
+                posters and social media content.
+            </p>
+            <a href="#contact" class="service-btn">
+                Read More <span>→</span>
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+<section class="projects" id="projects">
+
+    <div class="projects-heading">
+        <span>MY WORK</span>
+        <h2>My <span>Projects</span></h2>
+        <p>Here are some projects I have created using web technologies.</p>
+    </div>
+
+    <div class="projects-container">
+
+        <!-- Project 1 -->
+        <div class="project-card">
+            <div class="project-image">
+            <a href="https://templatemo.com/live/templatemo_634_lantern_river">
+                  <img src="img/image1.png" alt="">
+            </a>  
+            </div>
+
+           
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+            <a href="https://templatemo.com/live/templatemo_633_celadon">
+                <img src="img/image2.png" alt="">
+            </a>
+        </div>
+
+
+        <!-- Project 3 -->
+        <div class="project-card">
+            <a href="https://templatemo.com/live/templatemo_632_machina">
+                <img src="img/image3.png" alt="">
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <div class="contact-heading">
+        <span>GET IN TOUCH</span>
+        <h2>Contact <span>Me</span></h2>
+        <p>Have a question or want to work together? Feel free to contact me.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <!-- CONTACT FORM -->
+        <form class="contact-form" id="contactForm">
+
+            <h3>Send Me a Message</h3>
+
+            <input type="text" id="name" placeholder="Your Name" required>
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <input type="text" id="subject" placeholder="Subject" required>
+
+            <textarea id="message" rows="6" placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message →</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- FOOTER SECTION -->
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-box">
+            <h3>Pallavi Joshi</h3>
+            <p>
+                Thank you for visiting my portfolio website.
+                Connect with me to explore my work and projects.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <a href="#home">➜ Home</a>
+            <a href="#about">➜ About</a>
+            <a href="#services">➜ Services</a>
+            <a href="#projects">➜ Projects</a>
+            <a href="#contact">➜ Contact</a>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-box">
+            <h3>Contact Info</h3>
+            <p>✉ Your Email Address</p>
+            <p>📍 India</p>
+
+            <div class="footer-social">
+                <a href="#" aria-label="GitHub">GH</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="#" aria-label="Instagram">IG</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 <span>Pallavi Joshi</span>.
+            All Rights Reserved.
+        </p>
+        <p>Designed with <span>♥</span> by Pallavi Joshi</p>
+    </div>
+
+</footer>
+
+
+    JAVASCRIPT: MOBILE NAVBAR
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+
+            const isOpen = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+
+        
+
+<!-- JAVASCRIPT -->
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let subject = document.getElementById("subject").value;
+    let message = document.getElementById("message").value;
+
+    let phoneNumber = "91XXXXXXXXXX";
+
+    let whatsappMessage =
+        "Name: " + name + "\n" +
+        "Email: " + email + "\n" +
+        "Subject: " + subject + "\n" +
+        "Message: " + message;
+
+    let url = "https://wa.me/" + phoneNumber +
+        "?text=" + encodeURIComponent(whatsappMessage);
+
+    window.open(url, "_blank");
+
+});
+
+    </script> 
+
+</body>
+</html>
